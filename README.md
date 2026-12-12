@@ -14,15 +14,14 @@ A modular REST API built with Node.js, Express, Mongoose, and MongoDB. It stores
    ```bash
    npm install
    ```
-4. Copy `.env.example` and rename the copy to `.env`.
-5. Set `MONGODB_URI` in `.env`. For local MongoDB, the example URI is:
+4. Set `MONGODB_URI` in `.env`. For local MongoDB, the example URI is:
    `mongodb://127.0.0.1:27017/week7_todo_db`
-6. For MongoDB Atlas, paste your own cluster connection string into `MONGODB_URI`. Replace the username, password, and database name with your own values. Do not upload `.env` to GitHub.
-7. Start the API:
+5. For MongoDB Atlas, paste your own cluster connection string into `MONGODB_URI`. Replace the username, password, and database name with your own values. Do not upload `.env` to GitHub.
+6. Start the API:
    ```bash
    npm run dev
    ```
-8. Visit `http://localhost:5000/`. A welcome JSON message confirms the server is running.
+7. Visit `http://localhost:5000/`. A welcome JSON message confirms the server is running.
 
 ## 3. Environment variables
 | Variable | Purpose | Example |
@@ -72,7 +71,4 @@ Import `postman/Week7-ToDo-API.postman_collection.json` into Postman. Run the Cr
 8. Request the deleted ID again (expect 404).
 
 ## 8. GitHub safety
-Commit the source code, README, `.env.example`, `api.http`, and Postman collection. Do not commit `.env`, database credentials, or `node_modules`. The included `.gitignore` excludes these items.
-
-## 9. Notes
-This is an educational starter implementation. Before deploying a real multi-user collaborative service, add authentication, authorization, ownership/team access rules, rate limiting, request logging, automated tests, and production secrets management.
+Commit the source code, README, `.env`, `api.http`, and Postman collection. Do not commit `.env`, database credentials, or `node_modules`. The included `.gitignore` excludes these items.
