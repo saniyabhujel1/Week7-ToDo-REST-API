@@ -1,0 +1,184 @@
+{
+  "info": {
+    "_postman_id": "f2cbe71c-54d1-4db6-a89a-7e7d9d0c1207",
+    "name": "Week 7 - To-Do List REST API (12 Required Screenshots)",
+    "description": "Requests arranged in the exact order requested for assignment screenshots. Run request 02 first so Postman saves taskId automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "taskId",
+      "value": "RUN_POST_CREATE_TASK_FIRST"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - MongoDB Connected + Server Running",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "02 - POST Create Task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete Week 7 assignment\",\n  \"description\": \"Test the To-Do REST API\",\n  \"isCompleted\": false,\n  \"dueDate\": \"2026-12-14T10:00:00.000Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Task created with 201', function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) { const body = pm.response.json(); if (body._id) pm.collectionVariables.set('taskId', body._id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - GET All Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "04 - GET Single Task",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "05 - GET Invalid Task ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/tasks/this-is-not-a-valid-id"
+      }
+    },
+    {
+      "name": "06 - PATCH Update Task",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isCompleted\": true,\n  \"description\": \"Updated using PATCH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 - GET Completed Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/tasks?completed=true"
+      }
+    },
+    {
+      "name": "08 - PUT Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Week 7 assignment\",\n  \"description\": \"Updated using PUT\",\n  \"isCompleted\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09 - DELETE Task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "10 - DELETE Invalid Task ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/tasks/not-a-valid-object-id"
+      }
+    },
+    {
+      "name": "11 - GET Internal Server Error",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/test-error"
+      }
+    },
+    {
+      "name": "12 - POST Missing Title",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"This request intentionally leaves out the required title\",\n  \"isCompleted\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

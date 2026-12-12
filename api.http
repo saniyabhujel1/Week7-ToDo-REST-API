@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:5000
+@taskId = REPLACE_WITH_TASK_ID
+
+### Health check
+GET {{baseUrl}}/
+
+### CREATE - valid task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete Week 7 assignment",
+  "description": "Build and test the REST API",
+  "isCompleted": false,
+  "dueDate": "2026-12-14T10:00:00.000Z"
+}
+
+### CREATE - invalid task (expect 400)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "   "
+}
+
+### READ ALL
+GET {{baseUrl}}/api/tasks
+
+### READ ALL - completed only
+GET {{baseUrl}}/api/tasks?completed=true
+
+### READ ONE
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### UPDATE - partial
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true,
+  "description": "Finished testing"
+}
+
+### UPDATE - PUT
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Updated assignment task",
+  "description": "Updated through PUT",
+  "isCompleted": false
+}
+
+### DELETE
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
